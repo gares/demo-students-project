@@ -5,34 +5,39 @@ Two files: `theories/Defs.v` (definitions) and `theories/Exercises.v`
 but VS Code, or only a browser: Rocq is downloaded from a *web root*, set in
 `.vscode/settings.json`.
 
+First, fork this repository on GitHub (*Fork*, at the top of its page):
+your work goes to your fork, which you can write to.
+
 ## With VS Code on your computer
 
 1. Install [VS Code](https://code.visualstudio.com/) and the VsRocq
    extension.
-2. Clone this repository and open its folder (*File → Open Folder*). Trust
-   it when asked.
+2. Clone your fork and open its folder (*File → Open Folder*). Trust it
+   when asked.
 3. Run **Rocq: Compile the project (WebAssembly)** (Ctrl+Shift+P), then open
-   `theories/Exercises.v`.
+   `theories/Exercises.v`. Commit and push with git.
 
 ## In the browser, from GitHub
 
-Chrome or Edge; Firefox 122 or Safari 18.2, or later, should
-work but were not tested.
+Chrome or Edge; Firefox 122 or Safari 18.2, or later, should work but were
+not tested.
 
-1. Open `https://vscode.dev/github/<owner>/<repo>?vscode-coi` (this
-   repository, or your fork). Keep `?vscode-coi`: without it Rocq can't be
-   interrupted.
+1. Open `https://vscode.dev/github/<you>/<repo>?vscode-coi`, where
+   `<you>/<repo>` is your fork. Sign in to GitHub. Keep `?vscode-coi`:
+   without it Rocq can't be interrupted.
 2. Install the VsRocq extension (Extensions view) and trust the
    repository.
 3. Run **Rocq: Compile the project (WebAssembly)**, then open
-   `theories/Exercises.v`. Commit your work from the Source Control view.
+   `theories/Exercises.v`.
+4. Commit from the Source Control view: the commit goes directly to your
+   fork. Until you commit, your changes are only in this browser.
 
 ## In the browser, from a folder on your computer
 
 Needs Chrome or Edge: Firefox and Safari can't open a local folder in
 vscode.dev.
 
-1. Clone or download this repository.
+1. Clone your fork (or download it).
 2. Open <https://vscode.dev/?vscode-coi>, *Open Folder*, choose the folder.
 3. Install the VsRocq extension, trust the folder, then as above.
 
