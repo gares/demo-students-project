@@ -16,6 +16,9 @@ but VS Code, or only a browser: Rocq is downloaded from a *web root*, set in
 
 ## In the browser, from GitHub
 
+Chrome or Edge; Firefox 122 or Safari 18.2, or later, should
+work but were not tested.
+
 1. Open `https://vscode.dev/github/<owner>/<repo>?vscode-coi` (this
    repository, or your fork). Keep `?vscode-coi`: without it Rocq can't be
    interrupted.
@@ -26,7 +29,8 @@ but VS Code, or only a browser: Rocq is downloaded from a *web root*, set in
 
 ## In the browser, from a folder on your computer
 
-Needs Chrome or Edge.
+Needs Chrome or Edge: Firefox and Safari can't open a local folder in
+vscode.dev.
 
 1. Clone or download this repository.
 2. Open <https://vscode.dev/?vscode-coi>, *Open Folder*, choose the folder.
