@@ -16,9 +16,17 @@ development version published with this project instead:
 - **in VS Code on your computer**: download
   [vsrocq.vsix](https://gares.github.io/demo-students-project/vsrocq.vsix),
   then in the Extensions view, *⋯ → Install from VSIX...*, and choose it;
-- **in vscode.dev**: run **Developer: Install Extension From Location...**
-  (Ctrl+Shift+P) and give it
-  `https://gares.github.io/demo-students-project/extension/`.
+- **in vscode.dev**: vscode.dev only installs extensions from the
+  Marketplace, or from `localhost`. Download
+  [vsrocq.vsix](https://gares.github.io/demo-students-project/vsrocq.vsix)
+  next to `serve-extension.py` (in this repository) and run
+  `python3 serve-extension.py`. Then in vscode.dev run **Developer: Install
+  Extension From Location...** (Ctrl+Shift+P), give it
+  `http://localhost:5000/`, and allow the browser to access the local
+  network when asked. Keep `serve-extension.py` running while you use
+  vscode.dev: the browser loads the extension from it each time. This
+  needs Python: it is a temporary step, until VsRocq is on the Marketplace
+  with its browser support.
 
 ## With VS Code on your computer
 
@@ -59,7 +67,7 @@ vscode.dev.
 `.github/workflows/web-root.yml` publishes on the GitHub Pages of this
 repository: Rocq's Corelib, the language server and `rocq c`/`rocq dep`
 compiled to WebAssembly; and the VsRocq extension of the same branch
-(`extension/`, `vsrocq.vsix`). Run it from the Actions tab (*Publish the web
+(`vsrocq.vsix`). Run it from the Actions tab (*Publish the web
 root*) to rebuild it; *Settings → Pages → Source* must be *GitHub Actions*.
 
 To try a root on your computer instead, set `vsrocq.web.root` to

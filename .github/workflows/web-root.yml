@@ -3,11 +3,10 @@
 #   Rocq (Corelib only) and the VsRocq language server compiled to
 #   WebAssembly in an opam switch, of which vsrocq-make-web-root makes a
 #   trimmed copy;
-# - extension/: the VsRocq extension of the same branch, unpacked, to be
-#   installed in vscode.dev (Developer: Install Extension From Location...);
-# - vsrocq.vsix: the same, for desktop VS Code (Install from VSIX...).
-# extension/ and vsrocq.vsix are temporary: they are only needed until
-# VsRocq is released with its browser entry (see the steps that build them).
+# - vsrocq.vsix: the VsRocq extension of the same branch, for desktop VS Code
+#   (Install from VSIX...), and to be served on localhost for vscode.dev
+#   (serve-extension.py). It is temporary: it is only needed until VsRocq
+#   is released with its browser entry (see the steps that build it).
 name: Publish the web root
 
 on:
@@ -74,7 +73,10 @@ jobs:
       # has no browser entry yet: students install this build by hand.
       # Once VsRocq is released with it, students install it from the
       # Extensions view, and these steps (and the extension section of the
-      # README) can be removed.
+      # README, and serve-extension.py) can be removed.
+      # vscode.dev can't install it from GitHub Pages (its Content Security
+      # Policy only allows the Marketplace and localhost), hence only the
+      # .vsix is published.
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -90,7 +92,6 @@ jobs:
       - name: Publish the extension
         run: |
           cp vsrocq/client/vsrocq.vsix _site/
-          unzip -q vsrocq/client/vsrocq.vsix 'extension/*' -d _site
           touch _site/.nojekyll
 
       - uses: actions/upload-pages-artifact@v3
