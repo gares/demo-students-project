@@ -43,7 +43,13 @@ vscode.dev.
 
 ## For the teacher
 
-`vsrocq.web.root` in `.vscode/settings.json` points to a root served on this
-computer (`python3 web/test/serve.py web/test ~/vsrocq-root` in the
-`web` branch of VsRocq). Replace it with the URL of the published root
-before giving the repository to the students. See `docs/web/` in that branch.
+`vsrocq.web.root` in `.vscode/settings.json` points to the web root that
+`.github/workflows/web-root.yml` publishes on the GitHub Pages of this
+repository: Rocq's Corelib, the language server and `rocq c`/`rocq dep`
+compiled to WebAssembly. Run it from the Actions tab (*Publish the web
+root*) to rebuild it; *Settings → Pages → Source* must be *GitHub Actions*.
+
+To try a root on your computer instead, set `vsrocq.web.root` to
+`http://127.0.0.1:8001/` and serve it with
+`python3 web/test/serve.py web/test ~/vsrocq-root` in the `web` branch of
+VsRocq. See `docs/web/` in that branch.

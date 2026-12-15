@@ -1,5 +1,5 @@
 {
-  "vsrocq.web.root": "http://127.0.0.1:8001/",
+  "vsrocq.web.root": "https://gares.github.io/demo-students-project/rocq-dev/",
   "vsrocq.useWasm": true,
   "vsrocq.proof.mode": 1
 }
