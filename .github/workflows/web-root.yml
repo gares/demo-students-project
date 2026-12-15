@@ -6,7 +6,8 @@
 # - extension/: the VsRocq extension of the same branch, unpacked, to be
 #   installed in vscode.dev (Developer: Install Extension From Location...);
 # - vsrocq.vsix: the same, for desktop VS Code (Install from VSIX...).
-# Until VsRocq is released with its browser entry, the Marketplace has none.
+# extension/ and vsrocq.vsix are temporary: they are only needed until
+# VsRocq is released with its browser entry (see the steps that build them).
 name: Publish the web root
 
 on:
@@ -68,6 +69,12 @@ jobs:
       - name: Make the root
         run: opam exec -- vsrocq-make-web-root --compress "_site/$ROOT_NAME"
 
+      # The next three steps build and publish the VsRocq extension of the
+      # branch above, because the VsRocq of the Marketplace (and Open VSX)
+      # has no browser entry yet: students install this build by hand.
+      # Once VsRocq is released with it, students install it from the
+      # Extensions view, and these steps (and the extension section of the
+      # README) can be removed.
       - uses: actions/setup-node@v4
         with:
           node-version: 22
