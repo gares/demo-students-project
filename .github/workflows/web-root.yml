@@ -1,8 +1,12 @@
-# Build Rocq (Corelib only) and the VsRocq language server compiled to
-# WebAssembly in an opam switch, and publish a trimmed copy of the switch
-# (a web root, made by vsrocq-make-web-root) on GitHub Pages, at
-# https://<owner>.github.io/<repo>/rocq-dev/, the vsrocq.web.root of
-# .vscode/settings.json.
+# Publish on GitHub Pages, at https://<owner>.github.io/<repo>/:
+# - rocq-dev/: a web root, the vsrocq.web.root of .vscode/settings.json:
+#   Rocq (Corelib only) and the VsRocq language server compiled to
+#   WebAssembly in an opam switch, of which vsrocq-make-web-root makes a
+#   trimmed copy;
+# - extension/: the VsRocq extension of the same branch, unpacked, to be
+#   installed in vscode.dev (Developer: Install Extension From Location...);
+# - vsrocq.vsix: the same, for desktop VS Code (Install from VSIX...).
+# Until VsRocq is released with its browser entry, the Marketplace has none.
 name: Publish the web root
 
 on:
@@ -63,6 +67,24 @@ jobs:
 
       - name: Make the root
         run: opam exec -- vsrocq-make-web-root --compress "_site/$ROOT_NAME"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Build the extension
+        working-directory: vsrocq/client
+        run: |
+          npm ci
+          npm run build --workspaces
+          npm run build
+          npx --yes @vscode/vsce package -o vsrocq.vsix
+
+      - name: Publish the extension
+        run: |
+          cp vsrocq/client/vsrocq.vsix _site/
+          unzip -q vsrocq/client/vsrocq.vsix 'extension/*' -d _site
+          touch _site/.nojekyll
 
       - uses: actions/upload-pages-artifact@v3
         with:
