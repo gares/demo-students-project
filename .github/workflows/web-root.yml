@@ -63,7 +63,7 @@ jobs:
           opam pin add -n -y vsrocq-language-server-web ./vsrocq/web
 
       - name: Install
-        run: opam install -y vsrocq-language-server-web
+        run: opam install -y vsrocq-language-server-web rocq-web
 
       - name: Make the root
         run: opam exec -- vsrocq-make-web-root --compress "_site/$ROOT_NAME"
